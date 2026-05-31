@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EpiMap Spot Map</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.5/dist/leaflet.css"
+    integrity="sha256-sA+e2LFv8eW2nZdCDET0ZPL+v2WcHIy1ELT0tQM49lE=" crossorigin="" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>EpiMap Spot Map</h1>
+      <p>Visualize epidemiology cases from Google Sheets with 200m radius circles and pinpoints.</p>
+    </header>
+
+    <section class="config-panel">
+      <div class="section-title">Google Sheets Configuration</div>
+      <div class="config-grid">
+        <label>
+          Google Sheet ID
+          <input id="sheetId" placeholder="1AbcD..." />
+        </label>
+        <label>
+          Sheet Name / Range
+          <input id="sheetName" placeholder="Sheet1" value="Sheet1" />
+        </label>
+        <label>
+          API Key
+          <input id="apiKey" placeholder="API key" />
+        </label>
+        <label>
+          Location Column
+          <input id="locationColumn" placeholder="LAT_LNG" value="LAT_LNG" />
+        </label>
+      </div>
+      <div class="actions-row">
+        <button id="loadButton">Load Google Sheet</button>
+        <button id="refreshButton">Refresh Now</button>
+        <span class="status" id="status">Enter a sheet ID, sheet name, and API key.</span>
+      </div>
+    </section>
+
+    <section class="filters-panel">
+      <div class="section-title">Filters</div>
+      <div class="filter-row">
+        <label>
+          MORBIDITY_WEEK
+          <input id="filterWeek" placeholder="e.g. 22" />
+        </label>
+        <label>
+          Search FULL NAME or CASE_ID
+          <input id="filterSearch" placeholder="last name, first name, or case id" />
+        </label>
+      </div>
+    </section>
+
+    <section class="map-panel">
+      <div id="map"></div>
+    </section>
+
+    <section class="table-panel">
+      <div class="section-title">Case Data</div>
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>MORBIDITY_WEEK</th>
+              <th>FULL NAME</th>
+              <th>CASE_ID</th>
+              <th>LOCATION</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <p>Auto-refresh updates every 60 seconds when configured. Latitude/longitude must be in one column separated by comma.</p>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.5/dist/leaflet.js"
+    integrity="sha256-GZCqZbQ+/2G0I2xNvT1IxaOczhG1UF1pjN9xJzVMuWk=" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>
